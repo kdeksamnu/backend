@@ -294,7 +294,9 @@ def test_entry_detail_update_delete_edge_cases():
 
     list_after_del = client.get("/entries", headers=headers_a)
     assert list_after_del.status_code == 200
-    assert list_after_del.get_json() == {"entries": []}
+    data = list_after_del.get_json()
+    assert data["entries"] == []
+    assert data.get("total", 0) == 0
 
     with app.app_context():
         db.session.remove()
