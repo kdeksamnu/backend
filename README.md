@@ -102,14 +102,14 @@ Build and start the containers in the foreground or background:
 docker compose up --build
 ```
 
-Once running, the Flask API will be accessible at [http://localhost:8000](http://localhost:8000).
+Once running, the Flask API will be accessible at [http://localhost:5000](http://localhost:5000).
 
 ### 3. Running Database Migrations
 
 With the services up and healthy, apply the database migrations inside the running container:
 
 ```bash
-docker compose exec web flask db upgrade
+docker compose exec -e FLASK_APP=ml_backend web flask db upgrade
 ```
 
 ### 4. Verifying the Application & Persistence
@@ -119,7 +119,7 @@ You can verify the API is working correctly and test data persistence across con
 #### Register a User
 
 ```bash
-curl -i -X POST http://localhost:8000/api/auth/register \
+curl -i -X POST http://localhost:5000/api/auth/register \
   -H "Content-Type: application/json" \
   -d '{"username":"compose_tester_01","password":"SecurePassword123!"}'
 ```
@@ -127,7 +127,7 @@ curl -i -X POST http://localhost:8000/api/auth/register \
 #### Log In to Retrieve JWT
 
 ```bash
-curl -i -X POST http://localhost:8000/api/auth/login \
+curl -i -X POST http://localhost:5000/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"username":"compose_tester_01","password":"SecurePassword123!"}'
 ```
@@ -137,7 +137,7 @@ curl -i -X POST http://localhost:8000/api/auth/login \
 #### Create a Codex Entry
 
 ```bash
-curl -i -X POST http://localhost:8000/api/codex/entries \
+curl -i -X POST http://localhost:5000/api/codex/entries \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer YOUR_JWT_TOKEN" \
   -d '{"title":"Docker Compose Persistence Record","content":"Verifying database survival."}'
